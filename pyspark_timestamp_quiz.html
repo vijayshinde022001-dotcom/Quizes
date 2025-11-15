@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PySpark Timestamp Quiz</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+    h1 { text-align: center; }
+    .quiz-section { background: white; padding: 20px; margin: 20px auto; border-radius: 10px; max-width: 900px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    .question { margin-bottom: 20px; font-size: 18px; }
+    ul { margin-top: 8px; }
+    li { margin-bottom: 5px; }
+  </style>
+</head>
+<body>
+  <h1>PySpark Timestamp Quiz</h1>
+  <div class="quiz-section">
+    <h2>BASIC LEVEL</h2>
+    <ol>
+      <li class="question">Convert string to timestamp:
+        <ul>
+          <li>A. col("order_time").cast("datetime")</li>
+          <li>B. to_timestamp("order_time")</li>
+          <li>C. unix_timestamp("order_time")</li>
+          <li>D. date_format("order_time")</li>
+        </ul>
+      </li>
+
+      <li class="question">Extract only date:
+        <ul>
+          <li>A. date_format("event_time", "dd")</li>
+          <li>B. to_date("event_time")</li>
+          <li>C. dayofyear("event_time")</li>
+          <li>D. year("event_time")</li>
+        </ul>
+      </li>
+
+      <li class="question">Extract hour:
+        <ul>
+          <li>A. hour("login_time")</li>
+          <li>B. minute("login_time")</li>
+          <li>C. extract_hour("login_time")</li>
+          <li>D. substring("login_time", 12, 2)</li>
+        </ul>
+      </li>
+
+      <li class="question">Add 3 hours:
+        <ul>
+          <li>A. add_time("created_at", 3)</li>
+          <li>B. date_add("created_at", 3)</li>
+          <li>C. expr("created_at + INTERVAL 3 HOURS")</li>
+          <li>D. time_add("created_at", 3)</li>
+        </ul>
+      </li>
+
+      <li class="question">To dd-MM-yyyy:
+        <ul>
+          <li>A. format_string(updated_at, "dd-MM-yyyy")</li>
+          <li>B. date_format("updated_at", "dd-MM-yyyy")</li>
+          <li>C. to_timestamp("updated_at", "dd-MM-yyyy")</li>
+          <li>D. unix_timestamp("updated_at")</li>
+        </ul>
+      </li>
+    </ol>
+
+    <h2>MEDIUM LEVEL</h2>
+    <ol start="6">
+      <li class="question">Filter 9AM–5PM:
+        <ul>
+          <li>A. hour("txn_time").between(9, 17)</li>
+          <li>B. hour("txn_time") >= 9 & hour("txn_time") <= 5</li>
+          <li>C. minute("txn_time") == 9</li>
+          <li>D. filter_time_range("txn_time", 9, 17)</li>
+        </ul>
+      </li>
+
+      <li class="question">Time diff in minutes:
+        <ul>
+          <li>A. datediff("end_time", "start_time")</li>
+          <li>B. expr("timestampdiff(minute, start_time, end_time)")</li>
+          <li>C. expr("(unix_timestamp(end_time) - unix_timestamp(start_time)) / 60")</li>
+          <li>D. date_sub("end_time", "start_time")</li>
+        </ul>
+      </li>
+
+      <li class="question">Convert to UTC:
+        <ul>
+          <li>A. to_utc_timestamp("timestamp", "UTC")</li>
+          <li>B. from_utc_timestamp("timestamp", "UTC")</li>
+          <li>C. to_utc_timestamp("timestamp", "IST")</li>
+          <li>D. to_timestamp("timestamp", "UTC")</li>
+        </ul>
+      </li>
+
+      <li class="question">Parse dd/MM/yyyy HH:mm:
+        <ul>
+          <li>A. to_timestamp("col", "dd-MM-yyyy HH:mm")</li>
+          <li>B. to_timestamp("col", "MM/dd/yyyy HH:mm")</li>
+          <li>C. to_timestamp("col", "yyyy-MM-dd HH:mm")</li>
+          <li>D. to_timestamp("col", "dd/MM/yyyy HH:mm")</li>
+        </ul>
+      </li>
+
+      <li class="question">Round to nearest hour:
+        <ul>
+          <li>A. round("timestamp")</li>
+          <li>B. hour_round("timestamp")</li>
+          <li>C. date_trunc("hour", "timestamp")</li>
+          <li>D. clock_round("timestamp")</li>
+        </ul>
+      </li>
+    </ol>
+
+    <h2>DIFFICULT LEVEL</h2>
+    <ol start="11">
+      <li class="question">Normalize multiple timestamp formats:
+        <ul>
+          <li>A. to_timestamp("event_ts")</li>
+          <li>B. coalesce(to_timestamp("event_ts", "yyyy-MM-dd HH:mm:ss"), to_timestamp("event_ts", "dd-MM-yyyy HH:mm:ss"))</li>
+          <li>C. cast("event_ts" as timestamp)</li>
+          <li>D. unix_timestamp("event_ts")</li>
+        </ul>
+      </li>
+
+      <li class="question">Session gap > 30 minutes:
+        <ul>
+          <li>A. groupByWindow("event_time", "30 minutes")</li>
+          <li>B. lag("event_time") + when(diff > 30)</li>
+          <li>C. lag("event_time").over(window) and compute diff using unix_timestamp</li>
+          <li>D. rolling_window("event_time", 30)</li>
+        </ul>
+      </li>
+
+      <li class="question">IST → PST (with DST):
+        <ul>
+          <li>A. convert_timezone("IST", "PST")</li>
+          <li>B. from_utc_timestamp(to_utc_timestamp("event_time", "Asia/Kolkata"), "America/Los_Angeles")</li>
+          <li>C. to_timestamp("event_time","PST")</li>
+          <li>D. cast("event_time" AS PST)</li>
+        </ul>
+      </li>
+
+      <li class="question">15-min streaming window:
+        <ul>
+          <li>A. time_bucket("15 minutes", "event_time")</li>
+          <li>B. window("event_time", "15 minutes")</li>
+          <li>C. groupBy(time_range)</li>
+          <li>D. bucket_by("event_time", 15)</li>
+        </ul>
+      </li>
+
+      <li class="question">Rolling avg 2 hours:
+        <ul>
+          <li>A. rangeBetween(-7200, 0) ordered by timestamp</li>
+          <li>B. rowsBetween(-2, 0)</li>
+          <li>C. rolling_window("2 hours")</li>
+          <li>D. time_range(last 2 hours)</li>
+        </ul>
+      </li>
+    </ol>
+
+  </div>
+</body>
+</html>
